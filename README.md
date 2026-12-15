@@ -1,7 +1,43 @@
 # PyShip
 
-[![CI](https://github.com/jamesabel/pyship/actions/workflows/ci.yml/badge.svg)](https://github.com/jamesabel/pyship/actions/workflows/ci.yml)
-[![codecov](https://codecov.io/gh/jamesabel/pyship/branch/main/graph/badge.svg)](https://codecov.io/gh/jamesabel/pyship)
+pyship - ship Python desktop apps to end users
+
+[![CI](https://github.com/jamesabel/pyship/actions/workflows/ci.yml/badge.svg)](https://github.com/jamesabel/pyship/actions/workflows/ci.yml) [![codecov](https://codecov.io/gh/jamesabel/pyship/branch/main/graph/badge.svg)](https://codecov.io/gh/jamesabel/pyship)
+
+## Table of contents
+
+- [PyShip's Major Features](#pyships-major-features)
+- [Configuration](#configuration)
+- [pyproject.toml](#pyprojecttoml)
+- [AWS Keys in CLI Arguments](#aws-keys-in-cli-arguments)
+- [Build Outputs](#build-outputs)
+- [Microsoft Windows Code Signing (Optional)](#microsoft-windows-code-signing-optional)
+- [Getting a code-signing certificate](#getting-a-code-signing-certificate)
+- [The PFX file and password](#the-pfx-file-and-password)
+- [Getting signtool.exe](#getting-signtoolexe)
+- [Enabling code signing](#enabling-code-signing)
+- [PFX basic usage](#pfx-basic-usage)
+- [CI / environment variable password](#ci--environment-variable-password)
+- [Explicit signtool path](#explicit-signtool-path)
+- [Timestamp server](#timestamp-server)
+- [Verifying a signed executable](#verifying-a-signed-executable)
+- [Skipping signing](#skipping-signing)
+- [Hardware Token Signing](#hardware-token-signing)
+- [Microsoft Store Distribution (MSIX) (Optional)](#microsoft-store-distribution-msix-optional)
+- [Prerequisites](#prerequisites)
+- [Basic usage](#basic-usage)
+- [Finding the msix_publisher string](#finding-the-msixpublisher-string)
+- [Store logo assets](#store-logo-assets)
+- [Explicit makeappx path](#explicit-makeappx-path)
+- [Sideloading (without the Store)](#sideloading-without-the-store)
+- [Submitting to the Microsoft Store](#submitting-to-the-microsoft-store)
+- [Limitations](#limitations)
+- [NSIS vs. MSIX comparison](#nsis-vs-msix-comparison)
+- [Testing](#testing)
+- [Environment Variables](#environment-variables)
+- [Test Modes](#test-modes)
+
+---
 
 Enables shipping a python application to end users.
 
@@ -81,13 +117,13 @@ pyship supports two signing modes:
 
 You need signtool.exe from the Windows SDK for either mode.
 
-While Code Signing is fairly common, it does involve a few steps. The instructions below should help, and pyship 
+While Code Signing is fairly common, it does involve a few steps. The instructions below should help, and pyship
 will try to help you through the process by flagging any issues it sees.
 
-***Warning***: Accessing a computer over RDP (Remote Desktop) usually **does not work** for entering in the 
-certificate "PIN". It will likely fail and the error messages will appear as if the PIN you entered is incorrect. 
-This is a major issue since most token devices allow only a small number of failed attempts (typically 3 to 5) 
-before the device is locked. If you have a token device that requires a PIN, ensure you are directly accessing 
+***Warning***: Accessing a computer over RDP (Remote Desktop) usually **does not work** for entering in the
+certificate "PIN". It will likely fail and the error messages will appear as if the PIN you entered is incorrect.
+This is a major issue since most token devices allow only a small number of failed attempts (typically 3 to 5)
+before the device is locked. If you have a token device that requires a PIN, ensure you are directly accessing
 the computer via regular keyboard, mouse, and video.
 
 ### Getting a code-signing certificate
@@ -471,3 +507,11 @@ venv\Scripts\python.exe -m pytest test_pyship/ -v
 - **Default (moto mock)**: All tests run with mocked AWS S3. No credentials needed. `test_f_update` is skipped.
 - **Real AWS** (`AWSIMPLE_USE_MOTO_MOCK=0`): All tests run against real AWS S3. `test_f_update` runs and tests
   cross-process updates.
+
+## Contributing
+
+Open an issue before a large change.
+
+## License
+
+`MIT` — see [LICENSE](LICENSE), which is the original licence and has not been modified.
